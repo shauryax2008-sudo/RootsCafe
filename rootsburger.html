@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Roots Cafe | Best Burgers, Momos & Shakes in Dera Bassi</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    h1, h2, h3, .font-heading { font-family: 'Outfit', sans-serif; }
+  </style>
+</head>
+<body class="bg-stone-950 text-stone-100 antialiased selection:bg-amber-500 selection:text-stone-950">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-stone-950/90 backdrop-blur-md border-b border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-heading font-extrabold text-xl">R</span>
+        <div>
+          <span class="font-heading font-bold text-lg tracking-tight block leading-none">The Roots Cafe</span>
+          <span class="text-[11px] text-amber-400 font-medium">Dera Bassi • 4.5★ Rated</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-300">
+        <a href="#menu" class="hover:text-amber-400 transition">Menu</a>
+        <a href="#why-direct" class="hover:text-amber-400 transition">Direct Order</a>
+        <a href="#location" class="hover:text-amber-400 transition">Location & Hours</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="toggleCart()" class="relative bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-sm px-4 py-2 rounded-full transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
+          <span>🛒 Cart</span>
+          <span id="header-cart-count" class="bg-stone-950 text-amber-400 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-stone-800">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-500/15 via-stone-950 to-stone-950 pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center relative">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-stone-900 border border-stone-800 rounded-full px-3.5 py-1.5 text-xs font-semibold text-amber-400 mb-5">
+          <span>⭐ 4.5 Rating (210+ Happy Foodies)</span>
+          <span>•</span>
+          <span>Gulabgarh Rd, Dera Bassi</span>
+        </div>
+        <h1 class="font-heading text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08] mb-5">
+          Loaded Burgers, Crispy Momos &amp; Thick Shakes.
+        </h1>
+        <p class="text-stone-400 text-base md:text-lg leading-relaxed mb-7 max-w-lg">
+          Freshly made to order in Dera Bassi. Skip extra app charges—build your order below and send it straight to our kitchen on WhatsApp for fast takeaway or local delivery.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#menu" class="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20">
+            Explore Menu &amp; Order
+          </a>
+          <a href="tel:+919872371575" class="bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-100 font-semibold px-5 py-3.5 rounded-xl transition">
+            📞 Call 098723 71575
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-stone-800/80 grid grid-cols-3 gap-4 text-sm">
+          <div>
+            <p class="text-stone-400 text-xs">Starting At</p>
+            <p class="font-heading font-bold text-lg text-white">₹50 Only</p>
+          </div>
+          <div>
+            <p class="text-stone-400 text-xs">Open Daily</p>
+            <p class="font-heading font-bold text-lg text-white">12 PM – 10 PM</p>
+          </div>
+          <div>
+            <p class="text-stone-400 text-xs">Order Mode</p>
+            <p class="font-heading font-bold text-lg text-emerald-400">0% Extra Fee</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Highlight Card -->
+      <div class="bg-stone-900/90 border border-stone-800 rounded-3xl p-6 md:p-8 shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full">Dera Bassi Bestsellers</span>
+          <span class="text-xs text-stone-400">Freshly Prepared</span>
+        </div>
+        <img 
+          src="https://unsplash.com" 
+          alt="Loaded Cheese Burger at The Roots Cafe" 
+          class="w-full h-56 object-cover rounded-2xl mb-5 border border-stone-800"
+        />
+        <div class="space-y-3">
+          <div class="flex items-center justify-between bg-stone-950/70 p-3.5 rounded-xl border border-stone-800/80">
+            <div>
+              <h3 class="font-heading font-bold text-base">Crispy Paneer Burger</h3>
+              <p class="text-xs text-stone-400">Crunchy spiced paneer patty, signature sauces &amp; fresh veggies</p>
+            </div>
+            <div class="text-right">
+              <span class="font-heading font-bold text-amber-400 block">₹99</span>
+              <button onclick="addToCart('Crispy Paneer Burger', 99)" class="text-xs bg-amber-500 text-stone-950 font-bold px-3 py-1 rounded-lg mt-1 hover:bg-amber-400">+ Add</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-stone-950/70 p-3.5 rounded-xl border border-stone-800/80">
+            <div>
+              <h3 class="font-heading font-bold text-base">Punjabi Makhani Burger</h3>
+              <p class="text-xs text-stone-400">Rich creamy makhani gravy flavor with crispy aloo-herb patty</p>
+            </div>
+            <div class="text-right">
+              <span class="font-heading font-bold text-amber-400 block">₹60</span>
+              <button onclick="addToCart('Punjabi Makhani Burger', 60)" class="text-xs bg-amber-500 text-stone-950 font-bold px-3 py-1 rounded-lg mt-1 hover:bg-amber-400">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Cafe Menu</span>
+        <h2 class="font-heading text-3xl md:text-4xl font-extrabold mt-1">Pick Your Favorites</h2>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="category-tabs">
+        <button onclick="filterMenu('all')" class="tab-btn active bg-amber-500 text-stone-950 font-bold text-xs px-4 py-2 rounded-full transition">All Items</button>
+        <button onclick="filterMenu('burgers')" class="tab-btn bg-stone-900 text-stone-300 hover:bg-stone-800 font-semibold text-xs px-4 py-2 rounded-full transition">Burgers</button>
+        <button onclick="filterMenu('sides')" class="tab-btn bg-stone-900 text-stone-300 hover:bg-stone-800 font-semibold text-xs px-4 py-2 rounded-full transition">Momos, Wraps &amp; Fries</button>
+        <button onclick="filterMenu('pizza')" class="tab-btn bg-stone-900 text-stone-300 hover:bg-stone-800 font-semibold text-xs px-4 py-2 rounded-full transition">Pizza &amp; Shakes</button>
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Direct Order Advantage Banner -->
+  <section id="why-direct" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-gradient-to-r from-amber-500/15 via-stone-900 to-stone-900 border border-amber-500/30 rounded-3xl p-7 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Cafe Ordering</span>
+        <h3 class="font-heading text-2xl md:text-3xl font-extrabold mt-1">Ordering for a Group or Party?</h3>
+        <p class="text-stone-300 text-sm md:text-base mt-2 max-w-xl">
+          Message us directly on WhatsApp for quick takeaway pickup at Preet Nagar, Gulabgarh Road, or ask about local delivery around Dera Bassi.
+        </p>
+      </div>
+      <a href="https://wa.me." target="_blank" class="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg">
+        💬 Chat on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Location & Contact Section -->
+  <section id="location" class="border-t border-stone-800 bg-stone-900/40">
+    <div class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Visit Us</span>
+        <h2 class="font-heading text-3xl font-extrabold mt-1 mb-4">Find The Roots Cafe</h2>
+        <div class="space-y-4 text-sm text-stone-300">
+          <div class="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
+            <p class="font-bold text-white mb-1">📍 Address</p>
+            <p>Preet Nagar, Gulabgarh Rd, Bhagat Singh Nagar, Dera Bassi, Punjab 140507</p>
+          </div>
+          <div class="bg-stone-900 border border-stone-800 p-4 rounded-2xl">
+            <p class="font-bold text-white mb-1">🕒 Opening Hours</p>
+            <p>Monday: 12:00 PM – 10:30 PM</p>
+            <p>Tuesday – Sunday: 12:00 PM – 10:00 PM</p>
+          </div>
+          <div class="bg-stone-900 border border-stone-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-white mb-1">📱 Phone &amp; Socials</p>
+              <p>+91 98723 71575 • @rootscafe.pb</p>
+            </div>
+            <a href="https://instagram.com" target="_blank" class="text-xs font-bold bg-stone-800 hover:bg-stone-700 px-3.5 py-2 rounded-lg text-amber-400">
+              Follow on Instagram ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Embedded Google Map -->
+      <div class="rounded-3xl overflow-hidden border border-stone-800 h-80 md:h-96 bg-stone-900">
+        <iframe 
+          title="The Roots Cafe Dera Bassi Map"
+          src="https://google.com"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-800 py-8 text-center text-xs text-stone-500">
+    <p>© 2026 The Roots Cafe, Dera Bassi. All rights reserved.</p>
+    <p class="mt-1">Preet Nagar, Gulabgarh Rd, Dera Bassi, Punjab • +91 98723 71575</p>
+  </footer>
+
+  <!-- Slide-Over WhatsApp Cart Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-stone-900 border-l border-stone-800 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+          <h3 class="font-heading text-xl font-extrabold">Your Direct Order</h3>
+          <button onclick="toggleCart()" class="text-stone-400 hover:text-white text-xl font-bold px-2">✕</button>
+        </div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[52vh] overflow-y-auto pr-1">
+          <p class="text-stone-400 text-sm">Your cart is empty. Add burgers, momos, or shakes from the menu!</p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-stone-800 space-y-3">
+        <div>
+          <label class="text-xs text-stone-400 block mb-1">Order Type</label>
+          <select id="order-type" class="w-full bg-stone-950 border border-stone-800 rounded-xl px-3 py-2 text-sm text-white">
+            <option value="Takeaway / Pickup">Takeaway / Self-Pickup</option>
+            <option value="Local Delivery (Dera Bassi)">Local Delivery (Dera Bassi)</option>
+            <option value="Dine-In Table Order">Dine-In</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-base font-bold">
+          <span>Total Amount</span>
+          <span id="cart-total" class="text-amber-400 font-heading text-xl">₹0</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold py-3.5 rounded-xl transition shadow-lg">
+          Send Order via WhatsApp ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript for Menu & WhatsApp Cart -->
+  <script>
+    const menuItems = [
+      { id: 1, name: "Crispy Veg Burger", price: 50, category: "burgers", tag: "Value Pick", desc: "Golden crispy vegetable patty with fresh lettuce, onions & house mayo." },
+      { id: 2, name: "Punjabi Makhani Burger", price: 60, category: "burgers", tag: "Bestseller", desc: "Desi spiced patty topped with rich, creamy Punjabi makhani sauce." },
+      { id: 3, name: "American Cheese Burger", price: 80, category: "burgers", tag: "Cheesy", desc: "Double-layered flavor with melted cheese slice, crunchy patty & tangy dressing." },
+      { id: 4, name: "Mexican Cheese n Corn Burger", price: 80, category: "burgers", tag: "Popular", desc: "Sweet corn, jalapeno kick, melted cheese & zesty Mexican salsa." },
+      { id: 5, name: "Crispy Paneer Burger", price: 99, category: "burgers", tag: "Must Try", desc: "Thick, crunchy herb-coated paneer slab with smoky chipotle & mint mayo." },
+      { id: 6, name: "Steamed Veg Momos (8 Pcs)", price: 60, category: "sides", tag: "Fresh", desc: "Soft dumplings stuffed with seasoned veggies, served with spicy red chutney." },
+      { id: 7, name: "Kurkure Paneer Momos", price: 90, category: "sides", tag: "Crunchy", desc: "Extra-crispy crumb-fried paneer momos with tandoori dip." },
+      { id: 8, name: "Paneer Tikka Wrap", price: 85, category: "sides", tag: "Filling", desc: "Grilled tortilla loaded with spiced paneer cubes, onions & mint sauce." },
+      { id: 9, name: "Peri Peri Masala Fries", price: 70, category: "sides", tag: "Snack", desc: "Crispy golden fries tossed in bold peri-peri seasoning." },
+      { id: 10, name: "Farmhouse Veg Pizza (7\")", price: 140, category: "pizza", tag: "Fresh Baked", desc: "Loaded with capsicum, sweet corn, onions, olives & mozzarella cheese." },
+      { id: 11, name: "Oreo Chocolate Shake", price: 80, category: "pizza", tag: "Thick Shake", desc: "Creamy blended chocolate shake crushed with Oreo cookies." },
+      { id: 12, name: "Cold Coffee with Ice Cream", price: 75, category: "pizza", tag: "Chilled", desc: "Classic frothy cafe cold coffee topped with a scoop of vanilla." }
+    ];
+
+    let cart = {};
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-stone-900/90 border border-stone-800 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded-full">${item.tag}</span>
+              <span class="font-heading font-extrabold text-lg text-white">₹${item.price}</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-stone-100">${item.name}</h3>
+            <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <button onclick="addToCart('${item.name}', ${item.price})" class="mt-5 w-full bg-stone-800 hover:bg-amber-500 hover:text-stone-950 text-stone-100 font-bold text-xs py-2.5 rounded-xl transition">
+            + Add to Order
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(category) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-500', 'text-stone-950', 'font-bold');
+        btn.classList.add('bg-stone-900', 'text-stone-300');
+      });
+      event.target.classList.remove('bg-stone-900', 'text-stone-300');
+      event.target.classList.add('bg-amber-500', 'text-stone-950', 'font-bold');
+      renderMenu(category);
+    }
+
+    function addToCart(name, price) {
+      if (cart[name]) {
+        cart[name].qty += 1;
+      } else {
+        cart[name] = { price, qty: 1 };
+      }
+      updateCartUI();
+    }
+
+    function changeQty(name, delta) {
+      if (!cart[name]) return;
+      cart[name].qty += delta;
+      if (cart[name].qty <= 0) delete cart[name];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cart-items');
+      const countEl = document.getElementById('header-cart-count');
+      const totalEl = document.getElementById('cart-total');
+
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      if (entries.length === 0) {
+        container.innerHTML = `<p class="text-stone-400 text-sm">Your cart is empty. Add burgers, momos, or shakes from the menu!</p>`;
+        countEl.textContent = '0';
+        totalEl.textContent = '₹0';
+        return;
+      }
+
+      container.innerHTML = entries.map(([name, item]) => {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+        return `
+          <div class="flex items-center justify-between bg-stone-950 border border-stone-800 p-3 rounded-xl">
+            <div>
+              <p class="font-bold text-sm text-white">${name}</p>
+              <p class="text-xs text-amber-400">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty('${name}', -1)" class="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 font-bold">-</button>
+              <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty('${name}', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-stone-950 font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `₹${totalPrice}`;
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-modal').classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        alert("Please add at least one item to your cart first!");
+        return;
+      }
+      const orderType = document.getElementById('order-type').value;
+      let total = 0;
+      let lines = entries.map(([name, item]) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `• ${name} x${item.qty} - ₹${sub}`;
+      });
+
+      const message = `Hi The Roots Cafe! I'd like to place a direct website order:\n\n${lines.join('\n')}\n\n*Total: ₹${total}*\n*Order Type:* ${orderType}`;
+      const url = `https://wa.me{encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
